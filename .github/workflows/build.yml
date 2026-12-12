@@ -51,7 +51,9 @@ jobs:
         with:
           context: .
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: VERSION=${{ steps.meta.outputs.version }}
+          build-args: |
+            VERSION=${{ steps.meta.outputs.version }}
+            APK_REFRESH=${{ github.run_id }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
           push: ${{ github.ref_type == 'tag' || github.ref_name == 'main' }}

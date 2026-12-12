@@ -42,7 +42,13 @@ FROM alpine:3.23.3
 
 WORKDIR /app
 
-RUN apk --no-cache add ca-certificates wget
+# APK_REFRESH is set to the CI run id so the apk layer is never restored from
+# the build cache: package updates in the Alpine branch must reach the image.
+ARG APK_REFRESH=0
+
+RUN echo "apk refresh: ${APK_REFRESH}" && \
+    apk --no-cache upgrade && \
+    apk --no-cache add ca-certificates wget
 
 RUN addgroup -g 1000 kuraban && \
     adduser -D -u 1000 -G kuraban kuraban && \
